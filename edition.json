@@ -1,45 +1,47 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "lead": 0,
-  "message": "역사를 배우면, 무엇을 더 조심해서 말하게 될까요?",
+  "message": "글쓴이는 왜 ‘부끄러움’을 고쳐야 할 병의 치료약으로 보았을까요?",
   "items": [
     {
       "topic": "인문·역사",
-      "title": "“도대체 역사는 어디에 쓰나요”",
+      "title": "거병에게 주는 처방전",
       "source": "경향신문",
-      "author": "오항녕",
-      "date": "2026-12-07",
-      "url": "https://www.khan.co.kr/article/202612071951005"
+      "date": "2026-12-08",
+      "url": "https://www.khan.co.kr/article/202612082005025",
+      "author": "송혁기"
     },
     {
       "topic": "사회·경제",
-      "title": "치료가 필요한 사회",
-      "source": "경향신문",
-      "author": "최유안",
+      "title": "정년 65세, ‘나이표 임금’은 안된다",
+      "source": "한국경제",
       "date": "2026-12-07",
-      "url": "https://www.khan.co.kr/article/202612072005015"
+      "url": "https://www.hankyung.com/article/2026120748511",
+      "author": "이찬"
     },
     {
       "topic": "생활·문화",
-      "title": "나 없는 시험은 다 빵점이다",
-      "source": "한국일보",
-      "date": "2026-12-07",
-      "url": "https://www.hankookilbo.com/news/article/A2026120409580003166"
+      "title": "가족의 갈등을 읽고, 관계의 답 찾기 4 -가족이라는 이름으로 서로를 알아간다는 것",
+      "source": "충청타임즈",
+      "date": "2026-12-08",
+      "url": "https://www.cctimes.kr/news/articleView.html?idxno=941317",
+      "author": "박지현"
     },
     {
       "topic": "과학·기술",
-      "title": "한국의 촉매 연구로 본 AI 과학 혁신의 가능성과 한계",
+      "title": "뇌-컴퓨터 인터페이스(BCI)의 궁극적인 목표는 정확도 너머의 평범한 저녁이다",
       "source": "MIT 테크놀로지 리뷰 코리아",
-      "author": "Marcello Pichini",
-      "date": "2026-12-01",
-      "url": "https://www.technologyreview.kr/칼럼-한국의-촉매-연구로-본-ai-과학-혁신의-가능성과/"
+      "date": "2026-12-04",
+      "url": "https://www.technologyreview.kr/%EC%B9%BC%EB%9F%BC-bci%EC%9D%98-%EA%B6%81%EA%B7%B9%EC%A0%81%EC%9D%B8-%EB%AA%A9%ED%91%9C%EB%8A%94-%EC%A0%95%ED%99%95%EB%8F%84-%EB%84%88%EB%A8%B8%EC%9D%98-%ED%8F%89%EB%B2%94%ED%95%9C-%EC%A0%80/",
+      "author": "이상원"
     },
     {
       "topic": "스포츠·예능",
-      "title": "2026 스포츠 사자성어, 경우의 수",
-      "source": "한국일보",
-      "date": "2026-12-04",
-      "url": "https://www.hankookilbo.com/news/article/amp/A2026120309130000875"
+      "title": "42년 만의 한라급 천하장사",
+      "source": "한국경제",
+      "date": "2026-12-07",
+      "url": "https://www.hankyung.com/article/2026120748521",
+      "author": "이정호"
     }
   ]
 }

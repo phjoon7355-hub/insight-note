@@ -109,7 +109,8 @@ function sourceUrl(article){
   return ['https:','http:'].includes(url.protocol)&&!url.username&&!url.password?url.href:'';
  }catch{return ''}
 }
-function pressCard(a,i,url=sourceUrl(a)){
+function pressCard(a,i){
+ const url=sourceUrl(a);
  return '<article class="press-card accent-'+((i+themeDay())%5)+'"><span class="topic-label">'+esc(a.topic)+'</span><h3><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" title="새 탭에서 원문 읽기">'+esc(a.title)+'</a></h3><small>'+esc(a.source)+' · '+esc(a.date.slice(5).replace('-','.'))+'</small><div class="press-links"><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">원문 읽기 ↗</a>'+button('독해 노트','open','chip',a.id)+'</div></article>';
 }
 function dailyHome(ongoing){

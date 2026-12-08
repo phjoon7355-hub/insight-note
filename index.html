@@ -111,13 +111,36 @@ function sourceUrl(article){
 }
 function pressCard(a,i){
  const url=sourceUrl(a);
- return '<article class="press-card accent-'+((i+themeDay())%5)+'"><span class="topic-label">'+esc(a.topic)+'</span><h3><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" title="새 탭에서 원문 읽기">'+esc(a.title)+'</a></h3><small>'+esc(a.source)+' · '+esc(a.date.slice(5).replace('-','.'))+'</small><div class="press-links"><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">원문 읽기 ↗</a>'+button('독해 노트','open','chip',a.id)+'</div></article>';
+ return '<article class="press-card accent-'+((i+themeDay())%5)+'"><span class="topic-label">'+esc(a.topic)+'</span><h3><a href="'+esc(url)+'" data-column-window target="_blank" rel="noopener noreferrer" title="새 창에서 원문 읽기">'+esc(a.title)+'</a></h3><small>'+esc(a.source)+' · '+esc(a.date.slice(5).replace('-','.'))+'</small><div class="press-links"><a href="'+esc(url)+'" data-column-window target="_blank" rel="noopener noreferrer">원문 읽기 ↗</a>'+button('독해 노트','open','chip',a.id)+'</div></article>';
 }
+// Keep the notebook open while requesting a separate reader window.
+document.addEventListener('click', event => {
+ if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ const anchor=event.target.closest('a[data-column-window]');
+ if(!anchor||!['https:','http:'].includes(anchor.protocol))return;
+ const {availWidth,availHeight,availLeft=0,availTop=0}=window.screen;
+ const width=Math.max(320,Math.floor(availWidth/2));
+ const height=Math.max(320,Math.floor(availHeight*.9));
+ const left=availLeft+Math.max(0,availWidth-width);
+ const reader=window.open('','_blank',`popup,width=${width},height=${height},left=${left},top=${availTop}`);
+ if(!reader)return;
+ try{
+  reader.opener=null;
+  const referrer=reader.document.createElement('meta');
+  referrer.name='referrer';
+  referrer.content='no-referrer';
+  reader.document.head.append(referrer);
+  reader.location.replace(anchor.href);
+  event.preventDefault();
+ }catch{
+  reader.close();
+ }
+});
 function dailyHome(ongoing){
  const day=koreaDay(), seed=themeDay(day), old=edition.date!==day;
  const a=edition.items[edition.lead];
  const practice=['글쓴이의 생각이 가장 잘 드러나는 문장은 어디인가요?','다른 입장에서도 설득력 있는 근거는 무엇일까요?','제목을 내 말로 다시 붙인다면 어떻게 쓰고 싶으세요?','글쓴이가 든 사례 하나를 빼면 주장도 달라질까요?'];
- const hero='<section class="daily-hero"><div><small>'+esc(edition.date.replaceAll('-','.'))+' 추천 · '+esc(a.topic)+'</small><h2>'+esc(old?practice[seed%practice.length]:edition.message)+'</h2><p>'+esc(a.source)+' · <a href="'+esc(sourceUrl(a))+'" target="_blank" rel="noopener noreferrer">'+esc(a.title)+'</a></p><div class="press-links"><a class="primary" target="_blank" rel="noopener noreferrer" href="'+esc(a.url)+'">원문 읽기 ↗</a>'+button('독해 노트','open','secondary',a.id)+'</div></div><div class="daily-art" aria-hidden="true"><i></i><b></b></div></section>';
+ const hero='<section class="daily-hero"><div><small>'+esc(edition.date.replaceAll('-','.'))+' 추천 · '+esc(a.topic)+'</small><h2>'+esc(old?practice[seed%practice.length]:edition.message)+'</h2><p>'+esc(a.source)+' · <a href="'+esc(sourceUrl(a))+'" data-column-window target="_blank" rel="noopener noreferrer">'+esc(a.title)+'</a></p><div class="press-links"><a class="primary" data-column-window target="_blank" rel="noopener noreferrer" href="'+esc(a.url)+'">원문 읽기 ↗</a>'+button('독해 노트','open','secondary',a.id)+'</div></div><div class="daily-art" aria-hidden="true"><i></i><b></b></div></section>';
  const tools=webEdition
   ? '<div class="edition-tools">'+button('추천 새로고침','refresh-edition','chip')+'</div>'
   : '<div class="edition-tools"><a target="_blank" rel="noopener noreferrer" href="'+latestEditionLink+'">최신 추천판 열기</a><label>추천판 가져오기<input id="edition-import" type="file" accept=".html,.json"></label></div>';
@@ -245,7 +268,7 @@ function render(){
  html+='<div class="actions">'+button('학습 기록 삭제','delete','plain')+'</div></section>'}
  main.innerHTML=html;
 }
-function readText(a){const url=sourceUrl(a);return (url?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">외부 원문 열기 ↗</a>':'')+(a.rights.display&&a.paras.length?'<div class="paper">'+a.paras.map((p,i)=>'<p><span class="num">'+(i+1)+'</span>'+esc(p)+'</p>').join('')+'</div>':'<p class="hint">출처에서 글을 읽고 돌아와 독해 노트를 작성해 주세요.</p>')}
+function readText(a){const url=sourceUrl(a);return (url?'<a data-column-window target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">외부 원문 열기 ↗</a>':'')+(a.rights.display&&a.paras.length?'<div class="paper">'+a.paras.map((p,i)=>'<p><span class="num">'+(i+1)+'</span>'+esc(p)+'</p>').join('')+'</div>':'<p class="hint">출처에서 글을 읽고 돌아와 독해 노트를 작성해 주세요.</p>')}
 function box(id,value,label){return '<div class="editor"><div class="sectiontitle"><b>'+esc(label)+'</b>'+button('크게 쓰기','full','chip')+'</div><div class="box"><textarea aria-label="'+esc(label)+'" data-field="'+id+'" style="height:'+(heights[id]||190)+'px">'+esc(value)+'</textarea><button type="button" class="grip" aria-label="입력창 높이 조절, 위아래 방향키 사용">◢</button></div></div>'}
 const tabs=s=>'<div class="steps">'+stages.map((t,i)=>button(String(i+1),'step',s.step===i?'on':'',i)).join('')+'</div>';
 function writing(s,a){let i=s.step;return tabs(s)+'<small>독해 분석 '+(i+1)+' / 5</small><h2>'+stages[i]+'</h2><p>'+prompts[i]+'</p><details><summary>원문 다시 보기</summary>'+readText(a)+'</details>'+box('answer'+i,s.answers[i],s.first?'나의 수정 분석':'나의 첫 분석')+'<div class="actions">'+(i?button('이전 단계','step','secondary',i-1):'')+(i<4?button('다음 단계','step','primary',i+1):button(s.first?'질문으로 돌아가기':'첫 분석 보존하고 질문 열기','submit','primary'))+'</div>'}

@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-08",
+  "lead": 0,
+  "message": "역사를 배우면, 무엇을 더 조심해서 말하게 될까요?",
+  "items": [
+    {
+      "topic": "인문·역사",
+      "title": "“도대체 역사는 어디에 쓰나요”",
+      "source": "경향신문",
+      "author": "오항녕",
+      "date": "2026-12-07",
+      "url": "https://www.khan.co.kr/article/202612071951005"
+    },
+    {
+      "topic": "사회·경제",
+      "title": "치료가 필요한 사회",
+      "source": "경향신문",
+      "author": "최유안",
+      "date": "2026-12-07",
+      "url": "https://www.khan.co.kr/article/202612072005015"
+    },
+    {
+      "topic": "생활·문화",
+      "title": "나 없는 시험은 다 빵점이다",
+      "source": "한국일보",
+      "date": "2026-12-07",
+      "url": "https://www.hankookilbo.com/news/article/A2026120409580003166"
+    },
+    {
+      "topic": "과학·기술",
+      "title": "한국의 촉매 연구로 본 AI 과학 혁신의 가능성과 한계",
+      "source": "MIT 테크놀로지 리뷰 코리아",
+      "author": "Marcello Pichini",
+      "date": "2026-12-01",
+      "url": "https://www.technologyreview.kr/칼럼-한국의-촉매-연구로-본-ai-과학-혁신의-가능성과/"
+    },
+    {
+      "topic": "스포츠·예능",
+      "title": "2026 스포츠 사자성어, 경우의 수",
+      "source": "한국일보",
+      "date": "2026-12-04",
+      "url": "https://www.hankookilbo.com/news/article/amp/A2026120309130000875"
+    }
+  ]
+}

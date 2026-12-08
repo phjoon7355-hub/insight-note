@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Insight Note · 인사이트 노트",
+  "short_name": "인사이트 노트",
+  "description": "오늘의 칼럼을 읽고 나의 독해 노트를 작성하는 학습 앱",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f3",
+  "theme_color": "#193f35",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

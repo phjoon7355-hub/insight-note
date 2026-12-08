@@ -18,19 +18,28 @@
 .theme-2 .daily-art i,.theme-2 .daily-art b{border-radius:4px}
 .theme-3 .daily-art i,.theme-3 .daily-art b{border-radius:50% 50% 0 0}
 .press-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
-.press-card{--accent:#47735e;display:flex;flex-direction:column;gap:9px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:17px;overflow-wrap:anywhere}
+.press-card{position:relative;--accent:#47735e;display:flex;flex-direction:column;gap:9px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:17px;overflow-wrap:anywhere}
 .accent-1{--accent:#8a5741}.accent-2{--accent:#496889}.accent-3{--accent:#7d587b}.accent-4{--accent:#71603e}
 .theme-1 .press-card{border-top-width:1px;border-left:4px solid var(--accent)}
 .theme-2 .press-card{border-radius:2px 14px 2px 14px}
 .theme-3 .press-card{border-top-width:1px;border-bottom:4px solid var(--accent)}
 .topic-label{font-size:14px;font-weight:700;color:var(--accent)}.press-card h3{font-size:19px;line-height:1.45}.press-card h3 a{color:inherit;text-decoration:none}
-.press-card h3 a:hover,.press-links a:hover{text-decoration:underline}
+.press-card h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.press-card h3 a:focus-visible::after{outline:2px solid var(--green);outline-offset:2px}
+.press-card .press-links :is(a,button){position:relative;z-index:1}
+.press-card:hover h3 a,.press-links a:hover,.daily-hero p a:hover{text-decoration:underline}
+.daily-hero p a{color:inherit;text-underline-offset:3px}
 .press-card small{margin-top:auto}.press-links,.edition-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}.daily-hero .press-links{margin-top:18px}
 .press-links a{color:var(--green);font-weight:650}.press-card .press-links{font-size:14px}
 .edition-tools{margin-top:18px;justify-content:flex-end}.edition-tools a,.edition-tools label{color:var(--green);font-size:14px;text-decoration:underline;cursor:pointer}.edition-tools label:focus-within{outline:2px solid var(--green)}.edition-tools input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
 @media(max-width:600px){.daily-hero{grid-template-columns:minmax(0,1fr) 55px}.daily-art i,.daily-art b{width:120px;left:-54px}.daily-art b{left:-12px}.press-grid{grid-template-columns:1fr 1fr}.press-card{padding:12px}.press-card h3{font-size:17px}.press-links a{display:inline-flex;min-height:40px;align-items:center}.press-links button{min-height:40px}}
 @media(max-width:355px){.press-grid{grid-template-columns:1fr}}
-</style></head><body><header><div class="bar"><button class="brand" data-go="home" aria-label="인사이트 노트 홈"><i class="logo"></i>Insight Note<span>.</span></button><nav><button data-go="home">학습 홈</button><button data-go="shelf">칼럼 서재</button><button data-go="records">성장 기록</button></nav><button class="font" id="font" aria-label="글자 크기 조절">가<span>가</span></button></div></header><main id="main"></main><footer><span>Insight Note.</span> 읽고, 생각하고, 발견하고, 성장하다.</footer><div id="notice" role="status"></div><dialog id="modal"></dialog><script type="application/json" id="daily-edition">{"date":"2026-12-08","lead":0,"message":"역사를 배우면, 무엇을 더 조심해서 말하게 될까요?","items":[{"topic":"인문·역사","title":"“도대체 역사는 어디에 쓰나요”","source":"경향신문","author":"오항녕","date":"2026-12-07","url":"https://www.khan.co.kr/article/202612071951005"},{"topic":"사회·경제","title":"치료가 필요한 사회","source":"경향신문","author":"최유안","date":"2026-12-07","url":"https://www.khan.co.kr/article/202612072005015"},{"topic":"생활·문화","title":"나 없는 시험은 다 빵점이다","source":"한국일보","date":"2026-12-07","url":"https://www.hankookilbo.com/news/article/A2026120409580003166"},{"topic":"과학·기술","title":"한국의 촉매 연구로 본 AI 과학 혁신의 가능성과 한계","source":"MIT 테크놀로지 리뷰 코리아","author":"Marcello Pichini","date":"2026-12-01","url":"https://www.technologyreview.kr/칼럼-한국의-촉매-연구로-본-ai-과학-혁신의-가능성과/"},{"topic":"스포츠·예능","title":"2026 스포츠 사자성어, 경우의 수","source":"한국일보","date":"2026-12-04","url":"https://www.hankookilbo.com/news/article/amp/A2026120309130000875"}]}</script><script>const kinds=['yellow','red','green'];
+
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.header-actions .font{margin-left:0}
+#install-app{padding:0 10px;min-height:44px;border-radius:7px;background:var(--green);color:white;font-size:14px;font-weight:650;white-space:nowrap}
+@media(max-width:520px){.header-actions{grid-area:1/2}}
+</style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><script src="./install.js" defer></script></head><body><header><div class="bar"><button class="brand" data-go="home" aria-label="인사이트 노트 홈"><i class="logo"></i>Insight Note<span>.</span></button><nav><button data-go="home">학습 홈</button><button data-go="shelf">칼럼 서재</button><button data-go="records">성장 기록</button></nav><div class="header-actions"><button id="install-app" type="button" hidden>앱 설치</button><button class="font" id="font" aria-label="글자 크기 조절">가<span>가</span></button></div></div></header><main id="main"></main><footer><span>Insight Note.</span> 읽고, 생각하고, 발견하고, 성장하다.</footer><div id="notice" role="status"></div><dialog id="modal"></dialog><script type="application/json" id="daily-edition">{"date":"2026-12-08","lead":0,"message":"역사를 배우면, 무엇을 더 조심해서 말하게 될까요?","items":[{"topic":"인문·역사","title":"“도대체 역사는 어디에 쓰나요”","source":"경향신문","author":"오항녕","date":"2026-12-07","url":"https://www.khan.co.kr/article/202612071951005"},{"topic":"사회·경제","title":"치료가 필요한 사회","source":"경향신문","author":"최유안","date":"2026-12-07","url":"https://www.khan.co.kr/article/202612072005015"},{"topic":"생활·문화","title":"나 없는 시험은 다 빵점이다","source":"한국일보","date":"2026-12-07","url":"https://www.hankookilbo.com/news/article/A2026120409580003166"},{"topic":"과학·기술","title":"한국의 촉매 연구로 본 AI 과학 혁신의 가능성과 한계","source":"MIT 테크놀로지 리뷰 코리아","author":"Marcello Pichini","date":"2026-12-01","url":"https://www.technologyreview.kr/칼럼-한국의-촉매-연구로-본-ai-과학-혁신의-가능성과/"},{"topic":"스포츠·예능","title":"2026 스포츠 사자성어, 경우의 수","source":"한국일보","date":"2026-12-04","url":"https://www.hankookilbo.com/news/article/amp/A2026120309130000875"}]}</script><script>const kinds=['yellow','red','green'];
 const types=['본문과 일치하는 사실','합리적인 추론','근거 부족','본문과 충돌','추가 검토가 필요한 반론'];
 function verify(article,items){
  const allowed=article.rights?.display && article.rights?.analyze && article.rights?.store;
@@ -93,14 +102,21 @@ function loadEdition(){
 }
 let edition=loadEdition();
 function themeDay(day=koreaDay()){return Math.floor(Date.parse(day+'T00:00:00Z')/86400000)}
-function pressCard(a,i){
- return '<article class="press-card accent-'+((i+themeDay())%5)+'"><span class="topic-label">'+esc(a.topic)+'</span><h3><a href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">'+esc(a.title)+'</a></h3><small>'+esc(a.source)+' · '+esc(a.date.slice(5).replace('-','.'))+'</small><div class="press-links"><a href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">원문 읽기 ↗</a>'+button('독해 노트','open','chip',a.id)+'</div></article>';
+function sourceUrl(article){
+ if(!article.url)return '';
+ try{
+  const url=new URL(article.url);
+  return ['https:','http:'].includes(url.protocol)&&!url.username&&!url.password?url.href:'';
+ }catch{return ''}
+}
+function pressCard(a,i,url=sourceUrl(a)){
+ return '<article class="press-card accent-'+((i+themeDay())%5)+'"><span class="topic-label">'+esc(a.topic)+'</span><h3><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" title="새 탭에서 원문 읽기">'+esc(a.title)+'</a></h3><small>'+esc(a.source)+' · '+esc(a.date.slice(5).replace('-','.'))+'</small><div class="press-links"><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">원문 읽기 ↗</a>'+button('독해 노트','open','chip',a.id)+'</div></article>';
 }
 function dailyHome(ongoing){
  const day=koreaDay(), seed=themeDay(day), old=edition.date!==day;
  const a=edition.items[edition.lead];
  const practice=['글쓴이의 생각이 가장 잘 드러나는 문장은 어디인가요?','다른 입장에서도 설득력 있는 근거는 무엇일까요?','제목을 내 말로 다시 붙인다면 어떻게 쓰고 싶으세요?','글쓴이가 든 사례 하나를 빼면 주장도 달라질까요?'];
- const hero='<section class="daily-hero"><div><small>'+esc(edition.date.replaceAll('-','.'))+' 추천 · '+esc(a.topic)+'</small><h2>'+esc(old?practice[seed%practice.length]:edition.message)+'</h2><p>'+esc(a.source)+' · '+esc(a.title)+'</p><div class="press-links"><a class="primary" target="_blank" rel="noopener noreferrer" href="'+esc(a.url)+'">원문 읽기 ↗</a>'+button('독해 노트','open','secondary',a.id)+'</div></div><div class="daily-art" aria-hidden="true"><i></i><b></b></div></section>';
+ const hero='<section class="daily-hero"><div><small>'+esc(edition.date.replaceAll('-','.'))+' 추천 · '+esc(a.topic)+'</small><h2>'+esc(old?practice[seed%practice.length]:edition.message)+'</h2><p>'+esc(a.source)+' · <a href="'+esc(sourceUrl(a))+'" target="_blank" rel="noopener noreferrer">'+esc(a.title)+'</a></p><div class="press-links"><a class="primary" target="_blank" rel="noopener noreferrer" href="'+esc(a.url)+'">원문 읽기 ↗</a>'+button('독해 노트','open','secondary',a.id)+'</div></div><div class="daily-art" aria-hidden="true"><i></i><b></b></div></section>';
  const tools=webEdition
   ? '<div class="edition-tools">'+button('추천 새로고침','refresh-edition','chip')+'</div>'
   : '<div class="edition-tools"><a target="_blank" rel="noopener noreferrer" href="'+latestEditionLink+'">최신 추천판 열기</a><label>추천판 가져오기<input id="edition-import" type="file" accept=".html,.json"></label></div>';
@@ -218,7 +234,7 @@ function render(){
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===view));
  const ss=[...book.sessions].sort((a,b)=>b.updated.localeCompare(a.updated));let html='';
  if(view==='home')html=dailyHome(ss.find(s=>!s.completed));
- else if(view==='shelf')html=header('칼럼 서재',button('＋ 칼럼 등록','add'))+'<div class="cards">'+articles().map(card).join('')+'</div>';
+ else if(view==='shelf')html=header('칼럼 서재',button('＋ 칼럼 등록','add'))+'<div class="press-grid">'+articles().map((a,i)=>sourceUrl(a)?pressCard(a,i):card(a)).join('')+'</div>';
  else if(view==='records')html=header('성장 기록')+(ss.length?ss.map(sessionRow).join(''):'<div class="panel">칼럼 한 편을 열면 이곳에 학습 기록이 쌓입니다.</div>');
  else {const s=current();if(!s){view='records';render();return}const a=article(s.article);html='<section class="sheet"><div class="row"><span class="tag">'+esc(a.topic)+'</span><span class="status">'+esc(status)+'</span></div><h1>'+esc(a.title.replace('\n',' '))+'</h1><div class="meta">'+[a.source,a.author===a.source?'':a.author,a.date].filter(Boolean).map(esc).join(' · ')+'</div>';
  if(view==='read')html+=(book.custom.some(x=>x.id===a.id)?button('출처·권한 수정','edit','chip',a.id):'')+readText(a)+'<div class="actions">'+button(s.first?'내 분석 보기':'읽기 완료 · 분석 쓰기','write','primary')+'</div>';
@@ -228,7 +244,7 @@ function render(){
  html+='<div class="actions">'+button('학습 기록 삭제','delete','plain')+'</div></section>'}
  main.innerHTML=html;
 }
-function readText(a){return (a.url?'<a target="_blank" rel="noopener noreferrer" href="'+esc(a.url)+'">외부 원문 열기 ↗</a>':'')+(a.rights.display&&a.paras.length?'<div class="paper">'+a.paras.map((p,i)=>'<p><span class="num">'+(i+1)+'</span>'+esc(p)+'</p>').join('')+'</div>':'<p class="hint">출처에서 글을 읽고 돌아와 독해 노트를 작성해 주세요.</p>')}
+function readText(a){const url=sourceUrl(a);return (url?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">외부 원문 열기 ↗</a>':'')+(a.rights.display&&a.paras.length?'<div class="paper">'+a.paras.map((p,i)=>'<p><span class="num">'+(i+1)+'</span>'+esc(p)+'</p>').join('')+'</div>':'<p class="hint">출처에서 글을 읽고 돌아와 독해 노트를 작성해 주세요.</p>')}
 function box(id,value,label){return '<div class="editor"><div class="sectiontitle"><b>'+esc(label)+'</b>'+button('크게 쓰기','full','chip')+'</div><div class="box"><textarea aria-label="'+esc(label)+'" data-field="'+id+'" style="height:'+(heights[id]||190)+'px">'+esc(value)+'</textarea><button type="button" class="grip" aria-label="입력창 높이 조절, 위아래 방향키 사용">◢</button></div></div>'}
 const tabs=s=>'<div class="steps">'+stages.map((t,i)=>button(String(i+1),'step',s.step===i?'on':'',i)).join('')+'</div>';
 function writing(s,a){let i=s.step;return tabs(s)+'<small>독해 분석 '+(i+1)+' / 5</small><h2>'+stages[i]+'</h2><p>'+prompts[i]+'</p><details><summary>원문 다시 보기</summary>'+readText(a)+'</details>'+box('answer'+i,s.answers[i],s.first?'나의 수정 분석':'나의 첫 분석')+'<div class="actions">'+(i?button('이전 단계','step','secondary',i-1):'')+(i<4?button('다음 단계','step','primary',i+1):button(s.first?'질문으로 돌아가기':'첫 분석 보존하고 질문 열기','submit','primary'))+'</div>'}

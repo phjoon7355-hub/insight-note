@@ -39,7 +39,10 @@
 .header-actions .font{margin-left:0}
 #install-app{padding:0 10px;min-height:44px;border-radius:7px;background:var(--green);color:white;font-size:14px;font-weight:650;white-space:nowrap}
 @media(max-width:520px){.header-actions{grid-area:1/2}}
-</style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><script src="./install.js" defer></script></head><body><header><div class="bar"><button class="brand" data-go="home" aria-label="인사이트 노트 홈"><i class="logo"></i>Insight Note<span>.</span></button><nav><button data-go="home">학습 홈</button><button data-go="shelf">칼럼 서재</button><button data-go="records">성장 기록</button></nav><div class="header-actions"><button id="install-app" type="button" hidden>앱 설치</button><button class="font" id="font" aria-label="글자 크기 조절">가<span>가</span></button></div></div></header><main id="main"></main><footer><span>Insight Note.</span> 읽고, 생각하고, 발견하고, 성장하다.</footer><div id="notice" role="status"></div><dialog id="modal"></dialog><script type="application/json" id="daily-edition">{"date":"2026-12-08","lead":0,"message":"역사를 배우면, 무엇을 더 조심해서 말하게 될까요?","items":[{"topic":"인문·역사","title":"“도대체 역사는 어디에 쓰나요”","source":"경향신문","author":"오항녕","date":"2026-12-07","url":"https://www.khan.co.kr/article/202612071951005"},{"topic":"사회·경제","title":"치료가 필요한 사회","source":"경향신문","author":"최유안","date":"2026-12-07","url":"https://www.khan.co.kr/article/202612072005015"},{"topic":"생활·문화","title":"나 없는 시험은 다 빵점이다","source":"한국일보","date":"2026-12-07","url":"https://www.hankookilbo.com/news/article/A2026120409580003166"},{"topic":"과학·기술","title":"한국의 촉매 연구로 본 AI 과학 혁신의 가능성과 한계","source":"MIT 테크놀로지 리뷰 코리아","author":"Marcello Pichini","date":"2026-12-01","url":"https://www.technologyreview.kr/칼럼-한국의-촉매-연구로-본-ai-과학-혁신의-가능성과/"},{"topic":"스포츠·예능","title":"2026 스포츠 사자성어, 경우의 수","source":"한국일보","date":"2026-12-04","url":"https://www.hankookilbo.com/news/article/amp/A2026120309130000875"}]}</script><script>const kinds=['yellow','red','green'];
+
+.reasoning-button{padding-inline:10px;white-space:nowrap;font-size:14px}
+@media (max-width:370px){.header-actions{gap:4px;flex-wrap:wrap;justify-content:flex-end}.brand{white-space:nowrap}.reasoning-button{padding-inline:7px}}
+</style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><script src="./install.js" defer></script></head><body><header><div class="bar"><button class="brand" data-go="home" aria-label="인사이트 노트 홈"><i class="logo"></i>Insight Note<span>.</span></button><nav><button data-go="home">학습 홈</button><button data-go="shelf">칼럼 서재</button><button data-go="records">성장 기록</button></nav><div class="header-actions"><button id="install-app" type="button" hidden>앱 설치</button><button class="secondary reasoning-button" id="open-reasoning-settings" type="button" aria-haspopup="dialog">AI 설정</button><button class="font" id="font" aria-label="글자 크기 조절">가<span>가</span></button></div></div></header><main id="main"></main><footer><span>Insight Note.</span> 읽고, 생각하고, 발견하고, 성장하다.</footer><div id="notice" role="status"></div><dialog id="modal"></dialog><dialog id="reasoning-settings" aria-labelledby="reasoning-settings-title"><form method="dialog"><h2 id="reasoning-settings-title">AI 설정</h2><label class="field">추론 모델<select name="model"></select></label><label class="field">추론 강도<select name="effort"></select></label><p class="meta">이 브라우저에 저장됩니다. ChatGPT에서 직접 첨삭받을 때는 ChatGPT에서도 같은 모델과 강도를 선택해 주세요.</p><output role="status"></output><div class="actions"><button class="primary" type="submit" value="save">저장</button><button class="secondary" type="submit" value="cancel">취소</button></div></form></dialog><script type="application/json" id="daily-edition">{"date":"2026-12-08","lead":0,"message":"역사를 배우면, 무엇을 더 조심해서 말하게 될까요?","items":[{"topic":"인문·역사","title":"“도대체 역사는 어디에 쓰나요”","source":"경향신문","author":"오항녕","date":"2026-12-07","url":"https://www.khan.co.kr/article/202612071951005"},{"topic":"사회·경제","title":"치료가 필요한 사회","source":"경향신문","author":"최유안","date":"2026-12-07","url":"https://www.khan.co.kr/article/202612072005015"},{"topic":"생활·문화","title":"나 없는 시험은 다 빵점이다","source":"한국일보","date":"2026-12-07","url":"https://www.hankookilbo.com/news/article/A2026120409580003166"},{"topic":"과학·기술","title":"한국의 촉매 연구로 본 AI 과학 혁신의 가능성과 한계","source":"MIT 테크놀로지 리뷰 코리아","author":"Marcello Pichini","date":"2026-12-01","url":"https://www.technologyreview.kr/칼럼-한국의-촉매-연구로-본-ai-과학-혁신의-가능성과/"},{"topic":"스포츠·예능","title":"2026 스포츠 사자성어, 경우의 수","source":"한국일보","date":"2026-12-04","url":"https://www.hankookilbo.com/news/article/amp/A2026120309130000875"}]}</script><script>const kinds=['yellow','red','green'];
 const types=['본문과 일치하는 사실','합리적인 추론','근거 부족','본문과 충돌','추가 검토가 필요한 반론'];
 function verify(article,items){
  const allowed=article.rights?.display && article.rights?.analyze && article.rights?.store;
@@ -192,10 +195,62 @@ if(webEdition){
  });
 }
 
+const reasoningModels = Object.freeze({
+ 'gpt-6-sol':'GPT-6 Sol',
+ 'gpt-6.2-sol':'GPT-6.2 Sol',
+ 'gpt-6.2-astra':'GPT-6.2 Astra'
+});
+const reasoningEfforts = Object.freeze({
+ low:'낮음 (Low)', medium:'중간 (Medium)', high:'높음 (High)'
+});
+const reasoningDefaults = Object.freeze({model:'gpt-6-sol',effort:'medium'});
+function normalizeReasoning(settings){
+ return {
+  model:Object.hasOwn(reasoningModels,settings?.model)?settings.model:reasoningDefaults.model,
+  effort:Object.hasOwn(reasoningEfforts,settings?.effort)?settings.effort:reasoningDefaults.effort
+ };
+}
+const reasoningKey = 'insight-note-reasoning-v1';
+function getReasoningSettings(){
+ try{return normalizeReasoning(JSON.parse(localStorage.getItem(reasoningKey)))}catch{return {...reasoningDefaults}}
+}
+function reasoningSettingsText(){
+ const settings=getReasoningSettings();
+ return reasoningModels[settings.model]+' · '+reasoningEfforts[settings.effort];
+}
+const settingsDialog=document.getElementById('reasoning-settings');
+const settingsForm=settingsDialog.querySelector('form');
+const modelSelect=settingsForm.elements.namedItem('model');
+const effortSelect=settingsForm.elements.namedItem('effort');
+function addSettingOptions(select,options){
+ for(const [value,label] of Object.entries(options))select.add(new Option(label,value));
+}
+addSettingOptions(modelSelect,reasoningModels);
+addSettingOptions(effortSelect,reasoningEfforts);
+const settingsButton=document.getElementById('open-reasoning-settings');
+settingsButton.addEventListener('click',()=>{
+ const {model,effort}=getReasoningSettings();
+ modelSelect.value=model;
+ effortSelect.value=effort;
+ settingsDialog.querySelector('output').textContent='';
+ settingsDialog.showModal();
+});
+settingsForm.addEventListener('submit',event=>{
+ event.preventDefault();
+ if(event.submitter?.value==='cancel'){settingsDialog.close();return}
+ try{
+  localStorage.setItem(reasoningKey,JSON.stringify(normalizeReasoning({model:modelSelect.value,effort:effortSelect.value})));
+  settingsDialog.close();
+  if(typeof tell==='function')tell('AI 설정을 저장했습니다.');
+ }catch{
+  settingsDialog.querySelector('output').textContent='설정을 저장하지 못했습니다. 브라우저의 저장 공간을 확인해 주세요.';
+ }
+});
+
 function manual(s,isFinal){
  const a=article(s.article),articleData={version:a.version,rights:a.rights,paras:a.rights.store&&a.rights.display&&a.rights.analyze?a.paras:[]};
  const text=coachInstruction+'\n'+JSON.stringify({paragraphs:articleData.paras,answers:s.answers,first:isFinal?s.first:undefined,final:isFinal})+'\nJSON만 출력해 주세요.';
- modal.innerHTML='<h2>ChatGPT에서 첨삭받기</h2><p>요청문에는 내 답변과 분석을 허락한 본문이 들어 있습니다. 요청문을 복사해 ChatGPT에 보내고, 받은 답을 아래에 붙여 넣으세요.</p><details><summary>보낼 내용 확인</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details><div class="actions">'+button('요청문 복사','copyPrompt','primary')+'<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT 열기 ↗</a></div>'+box('import','', 'ChatGPT의 JSON 답변')+'<p id="importStatus" role="status"></p><div class="actions">'+button('근거 확인하고 적용','apply','primary')+button('닫기','close')+'</div>';modal.showModal();modal.querySelector('pre').textContent=text;
+ modal.innerHTML='<h2>ChatGPT에서 첨삭받기</h2><p class="hint">ChatGPT에서 선택할 설정 <b>'+esc(reasoningSettingsText())+'</b></p><p>요청문에는 내 답변과 분석을 허락한 본문이 들어 있습니다. 요청문을 복사해 ChatGPT에 보내고, 받은 답을 아래에 붙여 넣으세요.</p><details><summary>보낼 내용 확인</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details><div class="actions">'+button('요청문 복사','copyPrompt','primary')+'<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT 열기 ↗</a></div>'+box('import','', 'ChatGPT의 JSON 답변')+'<p id="importStatus" role="status"></p><div class="actions">'+button('근거 확인하고 적용','apply','primary')+button('닫기','close')+'</div>';modal.showModal();modal.querySelector('pre').textContent=text;
  modal.querySelector('[data-action=copyPrompt]').onclick=async()=>{try{await navigator.clipboard.writeText(text);tell('요청문을 복사했습니다.')}catch{modal.querySelector('details').open=true;const range=document.createRange();range.selectNodeContents(modal.querySelector('pre'));getSelection().removeAllRanges();getSelection().addRange(range);tell('선택된 요청문을 복사해 주세요.')}};
  modal.querySelector('[data-action=apply]').onclick=async()=>{try{const raw=modal.querySelector('textarea').value.trim().replace(/^`{3}(?:json)?\s*|\s*`{3}$/gi,'');const output=JSON.parse(raw);const response=await api('/api/validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({article:articleData,output})});if(!response.ok)throw Error();const data=await response.json();
  if(isFinal){if(!data.feedback.trim())throw Error();s.feedback=data.feedback}else{if(!data.items.length)throw Error();s.notes=data.items;sel=-1;filter='all'}

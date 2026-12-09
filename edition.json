@@ -1,47 +1,47 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "lead": 0,
-  "message": "글쓴이는 왜 ‘부끄러움’을 고쳐야 할 병의 치료약으로 보았을까요?",
+  "message": "글쓴이는 역사 공부가 사실을 과장하는 일을 어떻게 막아 준다고 보나요?",
   "items": [
     {
       "topic": "인문·역사",
-      "title": "거병에게 주는 처방전",
+      "title": "“도대체 역사는 어디에 쓰나요”",
       "source": "경향신문",
-      "date": "2026-12-08",
-      "url": "https://www.khan.co.kr/article/202612082005025",
-      "author": "송혁기"
+      "date": "2026-12-07",
+      "url": "https://www.khan.co.kr/article/202612071951005",
+      "author": "오항녕"
     },
     {
       "topic": "사회·경제",
-      "title": "정년 65세, ‘나이표 임금’은 안된다",
+      "title": "[데스크 칼럼] 워런 버핏 부재가 아쉬운 이유",
       "source": "한국경제",
-      "date": "2026-12-07",
-      "url": "https://www.hankyung.com/article/2026120748511",
-      "author": "이찬"
+      "date": "2026-12-08",
+      "url": "https://www.hankyung.com/article/2026120874291",
+      "author": "김동윤"
     },
     {
       "topic": "생활·문화",
-      "title": "가족의 갈등을 읽고, 관계의 답 찾기 4 -가족이라는 이름으로 서로를 알아간다는 것",
-      "source": "충청타임즈",
-      "date": "2026-12-08",
-      "url": "https://www.cctimes.kr/news/articleView.html?idxno=941317",
-      "author": "박지현"
+      "title": "올해의 단어",
+      "source": "경향신문",
+      "date": "2026-12-09",
+      "url": "https://www.khan.co.kr/article/202612091959015",
+      "author": "오은"
     },
     {
       "topic": "과학·기술",
-      "title": "뇌-컴퓨터 인터페이스(BCI)의 궁극적인 목표는 정확도 너머의 평범한 저녁이다",
-      "source": "MIT 테크놀로지 리뷰 코리아",
-      "date": "2026-12-04",
-      "url": "https://www.technologyreview.kr/%EC%B9%BC%EB%9F%BC-bci%EC%9D%98-%EA%B6%81%EA%B7%B9%EC%A0%81%EC%9D%B8-%EB%AA%A9%ED%91%9C%EB%8A%94-%EC%A0%95%ED%99%95%EB%8F%84-%EB%84%88%EB%A8%B8%EC%9D%98-%ED%8F%89%EB%B2%94%ED%95%9C-%EC%A0%80/",
-      "author": "이상원"
+      "title": "경유차 검은 매연, 검게 탄 고기에 있는 발암물질 ‘PAH’",
+      "source": "주간동아",
+      "date": "2026-12-09",
+      "url": "https://weekly.donga.com/science/article/all/11/6493852/1",
+      "author": "이광렬"
     },
     {
       "topic": "스포츠·예능",
-      "title": "42년 만의 한라급 천하장사",
-      "source": "한국경제",
+      "title": "[매경GOLF 편집장 칼럼] 골프인구 43만 명 감소, 더 무서운 것은",
+      "source": "매일경제",
       "date": "2026-12-07",
-      "url": "https://www.hankyung.com/article/2026120748521",
-      "author": "이정호"
+      "url": "https://www.mk.co.kr/news/sports/12227928",
+      "author": "김기정"
     }
   ]
 }
